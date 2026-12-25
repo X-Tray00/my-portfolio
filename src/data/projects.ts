@@ -9,6 +9,8 @@ export type AuditEntry = {
    *  disclosure embargo). Counts toward ordering; renders without a severity. */
   embargoedFindings?: number;
   reportUrl?: string;
+  /** What the link opens when it is not a report, e.g. "View leaderboard". */
+  reportLabel?: string;
   rank?: string; // e.g. "#3 of 120 auditors"
   description?: string;
   /** The bug in one plain sentence, shown in the home page findings list. */
@@ -269,6 +271,21 @@ export const projects: ProjectEntry[] = [
     reportUrl: 'https://audits.sherlock.xyz/contests/1279/voting/3818',
     description:
       'DEX where liquidity follows the live market price. Found 1 Medium: the synthetic cross price was floored to 8 decimals, so pools with a low-priced token quoted below fair value and arbitrage could take LP principal.',
+  },
+  {
+    type: 'audit',
+    platform: 'immunefi',
+    protocol: 'ENS',
+    date: '2026-08',
+    tags: ['Web app', 'TypeScript'],
+    findings: { high: 0, medium: 1, low: 0 },
+    rank: '#62',
+    headline: 'One Medium, and I was not the only one who found it.',
+    reportUrl:
+      'https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/',
+    reportLabel: 'View leaderboard',
+    description:
+      'Audit competition for the new ENS web apps, where people manage their .eth names. Found 1 Medium, credited as a duplicate. Somebody else was reading the same code at 3 AM.',
   },
   {
     type: 'software',

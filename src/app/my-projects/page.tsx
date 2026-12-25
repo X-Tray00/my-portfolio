@@ -146,7 +146,7 @@ function AuditCard({ entry }: { entry: AuditEntry }) {
           <ExternalButton
             href={entry.reportUrl}
             // "at Private" would read oddly, private engagements just say "View report"
-            label={entry.platform === 'private' ? 'View report' : `View report at ${platform.label}`}
+            label={entry.platform === 'private' ? 'View report' : `${entry.reportLabel ?? 'View report'} at ${platform.label}`}
             shine
           />
         ) : (

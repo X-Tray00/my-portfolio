@@ -39,6 +39,12 @@ export const ledger: LedgerEntry[] = [
   },
   {
     date: '2026-10',
+    title: 'ENS results published',
+    detail:
+      'ENS on Immunefi. 1 Medium, credited as a duplicate. Somebody else was awake too.',
+  },
+  {
+    date: '2026-10',
     title: 'Flipper EVM Wallet goes open source',
     detail: 'A crypto wallet on a gadget with a dolphin in it. Testnet only.',
   },

@@ -84,7 +84,11 @@ function Row({
       <Collapse id={`bug-${slug}`} open={open}>
         <div className="pb-6 sm:pr-3 sm:pl-[76px]">
           <div className="rounded-xl bg-slate-900/70 p-4 sm:p-6">
-            {Toy && <Toy />}
+            {Toy ? (
+              <Toy />
+            ) : (
+              <p className="leading-relaxed text-slate-300">{a.description}</p>
+            )}
             <Link
               href={`/audits/${slug}`}
               className="mt-2 inline-block py-2 text-sm text-slate-100 underline decoration-slate-600 underline-offset-4 transition hover:decoration-slate-300"

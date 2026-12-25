@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: 'Receipts for the audit findings | Trayan Marinov',
   description:
-    'Every credited finding with its report ID, the published report and an archived copy.',
+    'Every credited finding with a link to the published result and, where there is one, an archived copy.',
 };
 
 const link =
@@ -32,7 +32,9 @@ export default function ProofPage() {
           Code4rena is winding down and I have trust issues, so I keep copies.{' '}
           {credits.length} credited findings, {high} High and{' '}
           {credits.length - high} Medium. The code next to each one is the
-          section of the report with my handle in it.
+          section of the report with my handle in it. ENS says dup because
+          Immunefi credits it as a duplicate, and the proof there is the
+          leaderboard.
         </p>
 
         <ul className="border-t border-slate-800">
@@ -59,7 +61,8 @@ export default function ProofPage() {
                     {' '}
                     · {c.severity === 'high' ? 'High' : 'Medium'} · {c.rank}{' '}
                     place
-                    {c.submission !== c.reportId &&
+                    {c.submission &&
+                      c.submission !== c.reportId &&
                       ` · submission ${c.submission}`}
                   </span>
                 </p>
@@ -71,7 +74,7 @@ export default function ProofPage() {
                   rel="noopener noreferrer"
                   className={`${link} py-2`}
                 >
-                  Report
+                  {c.linkLabel ?? 'Report'}
                 </a>
                 {c.archiveUrl && (
                   <a
@@ -107,7 +110,7 @@ export default function ProofPage() {
           >
             archived profile
           </a>
-          ) and{' '}
+          ),{' '}
           <a
             href={HANDLES.sherlock.url}
             target="_blank"
@@ -116,7 +119,16 @@ export default function ProofPage() {
           >
             {HANDLES.sherlock.name}
           </a>{' '}
-          on Sherlock.
+          on Sherlock and{' '}
+          <a
+            href={HANDLES.immunefi.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={link}
+          >
+            {HANDLES.immunefi.name}
+          </a>{' '}
+          on Immunefi.
         </p>
 
         <section className="mt-20 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">

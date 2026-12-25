@@ -1,17 +1,20 @@
 /**
  * Evidence for the credited findings, kept here because Code4rena is winding
  * down. Every row was checked against the published report on 2026-12-25: the
- * report ID is the section in which the handle appears.
+ * report ID is the section in which the handle appears. ENS is the exception,
+ * there the evidence is the Immunefi leaderboard.
  */
 
 export type Credit = {
   protocol: string; // must match AuditEntry.protocol
   reportId: string; // e.g. "H-13"
-  submission: string;
+  submission?: string;
   severity: 'high' | 'medium';
   title: string;
   rank: string;
   reportUrl: string;
+  /** Text of the link when it does not open a report. */
+  linkLabel?: string;
   /** Independent copy on the Wayback Machine that already contains the handle. */
   archiveUrl?: string;
 };
@@ -22,6 +25,7 @@ export const HANDLES = {
     name: 'Xtray03',
     url: 'https://audits.sherlock.xyz/watson/Xtray03',
   },
+  immunefi: { name: 'XTray', url: 'https://immunefi.com/profile/XTray/' },
 };
 
 export const PROFILE_ARCHIVE =
@@ -42,6 +46,8 @@ export const ORIGINALS = [
 ];
 
 const C4 = 'https://code4rena.com/reports/';
+const LEADERBOARD =
+  'https://immunefi.com/audit-competition/audit-competition-ens/leaderboard/';
 
 export const credits: Credit[] = [
   {
@@ -104,5 +110,15 @@ export const credits: Credit[] = [
     title: 'Synthetic price floored to 8 decimals',
     rank: '30th',
     reportUrl: 'https://audits.sherlock.xyz/contests/1279/voting/3818',
+  },
+  {
+    protocol: 'ENS',
+    reportId: 'dup',
+    severity: 'medium',
+    title: 'One Medium, credited as a duplicate',
+    rank: '62nd',
+    reportUrl: LEADERBOARD,
+    linkLabel: 'Leaderboard',
+    archiveUrl: `https://web.archive.org/web/20261122105801/${LEADERBOARD}`,
   },
 ];
