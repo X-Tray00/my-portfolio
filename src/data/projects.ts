@@ -11,15 +11,22 @@ export type AuditEntry = {
   reportUrl?: string;
   rank?: string; // e.g. "#3 of 120 auditors"
   description?: string;
+  /** The bug in one plain sentence, shown in the home page findings list. */
+  headline?: string;
   logoUrl?: string; // path in /public/logos/, e.g. "/logos/thorwallet.png"
   logoBg?: string; // backdrop for logos drawn for dark UIs, e.g. "#000"
 };
+
+export type SoftwareStatus = 'shipped' | 'active' | 'experimental' | 'university' | 'concept';
 
 export type SoftwareProject = {
   type: 'software';
   name: string;
   description: string;
   tech: string[];
+  status: SoftwareStatus;
+  /** One verified number worth leading with. */
+  stat?: { value: string; label: string };
   githubUrl?: string;
   demoUrl?: string;
   gitpodUrl?: string; // fallback: opens project in Gitpod externally
@@ -48,6 +55,7 @@ export const projects: ProjectEntry[] = [
     tags: ['EVM', 'Solidity', 'DeFi', 'Cross-chain', 'Multisig'],
     findings: { high: 1, medium: 0, low: 0 },
     rank: '🥉',
+    headline: 'Locked tokens could just take the bridge and leave.',
     description:
       'Found 1 High severity bug in a cross-chain TITN token contract. A `to != lzEndpoint` exemption in the transfer-lock check created an escape hatch. Restricted holders could route tokens through the LayerZero endpoint and bypass the lock entirely. First contest, first finding.',
     reportUrl: 'https://code4rena.com/reports/2025-02-thorwallet',
@@ -61,6 +69,7 @@ export const projects: ProjectEntry[] = [
     tags: ['EVM', 'Solidity', 'Library', 'Math'],
     findings: { high: 2, medium: 0, low: 0 },
     rank: '#18',
+    headline: 'The logarithm of zero had an answer. Mathematicians have been informed.',
     description:
       'Found 2 High severity bugs in a 128-bit floating-point Solidity library. Key finding: ln(0) did not revert, silently returning an invalid result, violating mathematical invariants and exposing dependent protocols (AMMs, lending rates) to silent precision errors.',
     reportUrl: 'https://code4rena.com/reports/2025-04-forte-float128-solidity-library',
@@ -73,7 +82,8 @@ export const projects: ProjectEntry[] = [
     date: '2025-05',
     tags: ['EVM', 'Solidity', 'DeFi', 'AI Agents'],
     findings: { high: 0, medium: 1, low: 0 },
-    rank: '#64',
+    rank: '#66',
+    headline: 'You could burn tokens and the total supply would not believe you.',
     description:
       'Found 1 Medium severity bug in the FERC20 token contract. `burnFrom()` reduced user balances without decrementing `_totalSupply`, permanently inflating the reported circulating supply and breaking the core ERC20 accounting invariant.',
     reportUrl: 'https://code4rena.com/reports/2025-04-virtuals-protocol',
@@ -240,14 +250,92 @@ export const projects: ProjectEntry[] = [
     logoUrl: '/logos/k2.png',
     date: '2026-04',
     tags: ['Rust', 'Soroban', 'Stellar', 'Lending'],
-    findings: { high: 0, medium: 0, low: 0 },
-    embargoedFindings: 1,
+    findings: { high: 1, medium: 0, low: 0 },
+    rank: '#68',
+    headline: 'You could liquidate yourself, keep the collateral and send everyone else the bill.',
+    reportUrl: 'https://code4rena.com/reports/2026-04-k2',
     description:
-      'Aave V3 adapted to Stellar Soroban. 81 files of Rust, the only non-Solidity review here. Worked it as a differential audit: which EVM assumptions did the port carry across that Soroban does not provide. One finding confirmed; details withheld while the code is live.',
+      'Aave V3 adapted to Stellar Soroban. 81 files of Rust, the only non-Solidity review here. Credited on H-13: in a self-liquidation the collateral transfer silently did nothing, the debt was written off anyway, and depositors absorbed the loss.',
+  },
+  {
+    type: 'audit',
+    platform: 'sherlock',
+    protocol: 'Metric',
+    date: '2026-07',
+    tags: ['EVM', 'Solidity', 'DEX', 'Oracles', 'Math'],
+    findings: { high: 0, medium: 1, low: 0 },
+    rank: '#30',
+    headline: 'A price was rounded down. The arbitrage bots sent flowers.',
+    reportUrl: 'https://audits.sherlock.xyz/contests/1279/voting/3818',
+    description:
+      'DEX where liquidity follows the live market price. Found 1 Medium: the synthetic cross price was floored to 8 decimals, so pools with a low-priced token quoted below fair value and arbitrage could take LP principal.',
+  },
+  {
+    type: 'software',
+    name: 'CG-HD',
+    status: 'shipped',
+    stat: { value: '10.51x', label: 'fewer Llama tokens than the naive baseline' },
+    description:
+      "My bachelor's thesis, defended on November 27, 2026. An AI says something, and CG-HD checks whether the source document agrees. It runs on a local model and scored the same as the baseline (AUROC 0.809 on 3,097 claims from 150 documents). It needs a source to check against, so it can't help you at family dinners.",
+    tech: ['Python', 'Local LLM', 'Hallucination detection', 'Evaluation'],
+  },
+  {
+    type: 'software',
+    name: 'ICARUS',
+    status: 'active',
+    description:
+      'A personal AI assistant in Rust that lives on your own machine. It encrypts what it remembers, asks before it does anything sensitive and keeps a log where tampering shows. Mac app first, iPhone companion in the works. Unfinished, and given the name I test it at low altitude.',
+    tech: ['Rust', 'Swift', 'Local-first', 'Encrypted memory'],
+  },
+  {
+    type: 'software',
+    name: 'Flipper EVM Wallet',
+    status: 'experimental',
+    description:
+      'Turns a Flipper Zero into a hardware wallet that talks to a Chrome extension over WebHID. The recovery words never leave the device. Testnet only and unaudited. Yes, I know what I do for a living.',
+    tech: ['C', 'TypeScript', 'React', 'WebHID', 'Cryptography'],
+    githubUrl: 'https://github.com/X-Tray00/flipper-evm-wallet',
+  },
+  {
+    type: 'software',
+    name: 'Scampions',
+    status: 'active',
+    description:
+      "A mobile game I'm making in a team of two. It's a commercial project, still in production, and this sentence is already too much detail.",
+    tech: ['Unity', 'C#'],
+  },
+  {
+    type: 'software',
+    name: 'LegalCaseFlow',
+    status: 'shipped',
+    description:
+      'Case management for law firms: clients, cases, documents, meetings, invoices and chat. Everyone sees only what their role allows, and the audit log remembers what the admins did.',
+    tech: ['Java', 'Spring Boot', 'PostgreSQL', 'JWT', 'WebSockets'],
+    githubUrl: 'https://github.com/X-Tray00/legalcaseflow',
+  },
+  {
+    type: 'software',
+    name: 'PassGuard',
+    status: 'university',
+    description:
+      "Scores your password, recognises the hash type and then runs a ten-stage attack on a hash you give it. University project in plain Python. Your dog's name does not survive.",
+    tech: ['Python', 'Hashing', 'Security'],
+    githubUrl: 'https://github.com/X-Tray00/PassGuard',
+  },
+  {
+    type: 'software',
+    name: 'Intriga Ruse',
+    status: 'concept',
+    description:
+      'Concept website for a restaurant in Ruse. The lunch menu and the events come straight from Facebook, because that is where restaurants actually keep them.',
+    tech: ['Next.js 16', 'TypeScript', 'PostgreSQL'],
+    githubUrl: 'https://github.com/X-Tray00/intriga-ruse',
+    demoUrl: 'https://intriga-ruse.vercel.app',
   },
   {
     type: 'software',
     name: 'HallReserve',
+    status: 'shipped',
     description:
       'Web application for reserving halls. Go REST backend, React/Vite frontend served via Nginx, PostgreSQL database. Fully containerised with Docker Compose.',
     tech: ['Go', 'React', 'Vite', 'PostgreSQL', 'Docker', 'Nginx'],
@@ -279,3 +367,13 @@ export function toSlug(name: string): string {
     .replace(/-+/g, '-')
     .trim();
 }
+
+/** Audits with at least one credited finding, strongest severity first. */
+export const creditedAudits: AuditEntry[] = projects
+  .filter((p): p is AuditEntry => p.type === 'audit' && p.findings.high + p.findings.medium > 0)
+  .sort((a, b) => b.findings.high - a.findings.high || b.date.localeCompare(a.date));
+
+export const creditedFindings = creditedAudits.reduce(
+  (n, a) => n + a.findings.high + a.findings.medium,
+  0,
+);

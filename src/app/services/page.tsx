@@ -17,8 +17,8 @@ export default function ServicesPage() {
         />
         <ScrollReveal delay={0.15}>
           <p className="text-slate-400 text-lg max-w-xl mb-14">
-            Security-first work across the full Web3 stack, from smart contracts
-            to infrastructure.
+            Things you can pay me for. I also do some of them for free at 3 AM,
+            but then I pick the project.
           </p>
         </ScrollReveal>
 
@@ -46,7 +46,7 @@ export default function ServicesPage() {
 
                   {/* CTA */}
                   <Link
-                    href="/contact"
+                    href="/#contact"
                     className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-500/60 bg-indigo-600/20 px-5 py-2.5 text-sm font-semibold text-indigo-300 transition hover:bg-indigo-600/40 hover:border-indigo-400 hover:text-indigo-200"
                   >
                     {service.cta} →
@@ -60,10 +60,10 @@ export default function ServicesPage() {
         {/* Bottom CTA */}
         <ScrollReveal delay={0.2} className="mt-16 text-center">
           <p className="text-slate-400 mb-4">
-            Not sure which service fits your needs?
+            Not sure what you need? Describe what is on fire.
           </p>
           <Link
-            href="/contact"
+            href="/#contact"
             className="inline-flex items-center gap-2 rounded-xl px-6 py-3 bg-indigo-600 hover:bg-indigo-500 transition text-base font-semibold text-white shadow-lg shadow-indigo-900/40"
           >
             Let&apos;s Talk

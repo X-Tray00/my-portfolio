@@ -6,6 +6,7 @@ import BlurText from '@/components/ui/BlurText';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 import TiltedCard from '@/components/ui/TiltedCard';
 import ProtocolCoin from '@/components/ui/ProtocolCoin';
+import StatusChip from '@/components/ui/StatusChip';
 import { projects, toSlug, type ProjectEntry, type AuditEntry, type BugBountyEntry, type SoftwareProject } from '@/data/projects';
 
 // ── Platform config ───────────────────────────────────────────────────────────
@@ -44,7 +45,7 @@ function ExternalButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative z-20 ml-auto inline-flex items-center gap-1.5 overflow-hidden rounded-lg border border-indigo-500/60 bg-indigo-600/20 px-3 py-1.5 text-xs font-semibold text-indigo-300 shadow-lg shadow-indigo-950/40 transition hover:border-indigo-400 hover:bg-indigo-600/40 hover:text-indigo-100"
+      className="group relative z-20 first:ml-auto inline-flex items-center gap-1.5 overflow-hidden rounded-lg border border-indigo-500/60 bg-indigo-600/20 px-3 py-1.5 text-xs font-semibold text-indigo-300 shadow-lg shadow-indigo-950/40 transition hover:border-indigo-400 hover:bg-indigo-600/40 hover:text-indigo-100"
     >
       {/* Shine sweep, the "look here" cue */}
       {shine && (
@@ -192,13 +193,16 @@ function SoftwareCard({ entry }: { entry: SoftwareProject }) {
   return (
     <div className="flex flex-col h-full p-5 rounded-2xl border border-slate-700/60 bg-slate-900/70 backdrop-blur-sm">
       <div className="mb-3">
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full"
-          style={{ color: '#6366f1', background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.4)' }}>
-          Software
-        </span>
+        <StatusChip status={entry.status} />
       </div>
 
       <h3 className="text-lg font-semibold text-slate-100 mb-2 leading-snug">{entry.name}</h3>
+      {entry.stat && (
+        <p className="mb-3 text-sm text-slate-300">
+          <span className="mr-1.5 text-2xl font-semibold tracking-tight text-slate-100">{entry.stat.value}</span>
+          {entry.stat.label}
+        </p>
+      )}
       <p className="text-sm text-slate-400 mb-3 flex-1">{entry.description}</p>
 
       {entry.tech.length > 0 && (
@@ -211,11 +215,14 @@ function SoftwareCard({ entry }: { entry: SoftwareProject }) {
         </div>
       )}
 
-      {entry.githubUrl && (
-        <div className="mt-auto flex pt-3 border-t border-slate-700/50">
+      <div className="mt-auto flex items-center gap-2 pt-3 border-t border-slate-700/50">
+        {entry.demoUrl && <ExternalButton href={entry.demoUrl} label="Live demo" />}
+        {entry.githubUrl ? (
           <ExternalButton href={entry.githubUrl} label="View on GitHub" />
-        </div>
-      )}
+        ) : (
+          <span className="ml-auto py-1.5 text-xs text-slate-500">Private source</span>
+        )}
+      </div>
     </div>
   );
 }
@@ -238,10 +245,10 @@ function findingCount(e: ProjectEntry): number {
   return e.findings.high + e.findings.medium + e.findings.low + (e.embargoedFindings ?? 0);
 }
 
-/** Audits with findings lead, best placement first; everything else falls back
- *  to newest-first. Software carries no date, so it sorts to the very end. */
+/** Audits with findings lead, best placement first, then software in the order
+ *  it is listed, then the remaining reviews newest-first. */
 function byPlacement(a: ProjectEntry, b: ProjectEntry): number {
-  const scored = (e: ProjectEntry) => (findingCount(e) > 0 ? 0 : 1);
+  const scored = (e: ProjectEntry) => (findingCount(e) > 0 ? 0 : e.type === 'software' ? 1 : 2);
   const tier = scored(a) - scored(b);
   if (tier !== 0) return tier;
 
@@ -268,6 +275,11 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'bugbounty', label: 'Bug Bounty'  },
 ];
 
+/** An empty category is noise, it comes back on its own once it has entries. */
+const visibleFilters = filters.filter(
+  ({ id }) => id === 'all' || projects.some((p) => p.type === id),
+);
+
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function MyProjectsPage() {
@@ -293,14 +305,18 @@ export default function MyProjectsPage() {
         />
         <ScrollReveal delay={0.15}>
           <p className="text-slate-400 text-lg max-w-xl mb-10">
-            Smart contract audits, software projects, and bug bounty findings.
+            Audits and software. Some of it was other people&apos;s problem, some of it is mine.{' '}
+            <Link href="/proof" className="text-slate-100 underline decoration-slate-600 underline-offset-4 transition hover:decoration-slate-300">
+              Receipts
+            </Link>{' '}
+            included.
           </p>
         </ScrollReveal>
 
         {/* Filter bar */}
         <ScrollReveal delay={0.25}>
           <div className="flex flex-wrap gap-2 mb-10">
-            {filters.map(({ id, label }) => (
+            {visibleFilters.map(({ id, label }) => (
               <button
                 key={id}
                 onClick={() => setActiveFilter(id)}

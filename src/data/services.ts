@@ -4,7 +4,7 @@ export const services = [
     icon: '🔍',
     title: 'Smart Contract Audits',
     description:
-      'Thorough security review of Solidity and Rust smart contracts. I identify vulnerabilities, from reentrancy and logic errors to access control flaws, before they reach mainnet.',
+      'I read your Solidity or Rust line by line and write down everything that scares me. You get the list before mainnet gets the contract.',
     includes: [
       'Manual line-by-line code review',
       'Automated tooling (Slither, Foundry fuzzing)',
@@ -18,7 +18,7 @@ export const services = [
     icon: '🛡️',
     title: 'Security Consulting',
     description:
-      'Advisory services for any team building software, from Web3 protocols to traditional web and mobile applications. I help identify risks early and design secure systems.',
+      'For any team building something with a login page, Web3 or not. I ask annoying questions about your architecture now, while the answers are still cheap.',
     includes: [
       'Architecture & threat modelling',
       'Web application security review (OWASP Top 10)',
@@ -32,7 +32,7 @@ export const services = [
     icon: '💡',
     title: 'IT & Software Consulting',
     description:
-      'Strategic consulting for businesses looking to build or improve their digital infrastructure, covering everything from tech stack selection to planning scalable and maintainable systems.',
+      'You have a tech stack, a deadline and a feeling that something is off. I help you find out which of the three is the problem.',
     includes: [
       'Tech stack selection & architecture planning',
       'Code review & refactoring',
@@ -46,7 +46,7 @@ export const services = [
     icon: '⚙️',
     title: 'Software Development',
     description:
-      'Custom software built with security and quality in mind, covering web and mobile apps, blockchain integrations, and automation tools.',
+      'I build web apps, mobile apps, blockchain integrations and automation. Then I attack them myself, because somebody will.',
     includes: [
       'Web applications (Next.js, React, TypeScript)',
       'Mobile apps (React Native)',

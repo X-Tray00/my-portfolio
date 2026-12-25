@@ -113,7 +113,7 @@ export default async function AuditDetailPage({
         {/* Back */}
         <Link
           href="/my-projects"
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-300 transition mb-8 group"
+          className="inline-flex items-center gap-2 py-2 text-sm text-slate-500 hover:text-slate-300 transition mb-6 group"
         >
           <span className="group-hover:-translate-x-0.5 transition-transform inline-block">←</span>
           My Projects

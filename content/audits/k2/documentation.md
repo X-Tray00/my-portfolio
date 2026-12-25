@@ -48,12 +48,8 @@ contracts/liquidation/…     health factor and auction logic
 
 ## Outcome
 
-One confirmed finding, under disclosure embargo.
+One High, published as H-13 in the [Code4rena report](https://code4rena.com/reports/2026-04-k2).
 
-The issue is validated by the sponsor. No technical details appear here and none
-will until the fix is deployed, because the affected code is live. That includes
-the severity: on a scope this size, severity plus the three areas named above
-would narrow the search considerably for anyone reading with bad intent.
-
-The contest report has not been published yet either. This page will be updated
-when disclosure is permitted.
+The transfer helper moved a balance from one account to another and never
+considered that they might be the same account. In a self-liquidation, they are.
+The write-up is in the Findings tab.

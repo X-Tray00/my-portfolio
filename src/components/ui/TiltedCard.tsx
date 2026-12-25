@@ -22,8 +22,9 @@ export default function TiltedCard({
   const rotateY = useSpring(useMotionValue(0), spring);
   const scale   = useSpring(1, spring);
 
-  function onMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (!ref.current) return;
+  // Mouse only: on touch screens a tap would leave the card stuck at an angle
+  function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (!ref.current || e.pointerType !== 'mouse') return;
     const rect = ref.current.getBoundingClientRect();
     const ox = e.clientX - rect.left - rect.width / 2;
     const oy = e.clientY - rect.top - rect.height / 2;
@@ -31,15 +32,15 @@ export default function TiltedCard({
     rotateY.set((ox / (rect.width  / 2)) *  rotateAmplitude);
   }
 
-  function onMouseEnter() { scale.set(scaleOnHover); }
-  function onMouseLeave() { scale.set(1); rotateX.set(0); rotateY.set(0); }
+  function onPointerEnter(e: React.PointerEvent) { if (e.pointerType === 'mouse') scale.set(scaleOnHover); }
+  function onPointerLeave() { scale.set(1); rotateX.set(0); rotateY.set(0); }
 
   return (
     <motion.div
       ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+      onPointerMove={onPointerMove}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       style={{ rotateX, rotateY, scale, transformStyle: 'preserve-3d', perspective: 800 }}
       className={className}
     >

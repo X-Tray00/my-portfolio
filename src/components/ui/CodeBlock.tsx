@@ -43,7 +43,7 @@ export default function CodeBlock({ children }: CodeBlockProps) {
             margin:       '1rem 0',
             fontSize:     'clamp(0.72rem, 2vw, 0.82rem)',
             lineHeight:   '1.6',
-            fontFamily:   "'JetBrains Mono','Fira Code',monospace",
+            fontFamily:   'var(--font-jetbrains), monospace',
           }}
         >
           {tokens.map((line, i) => (

@@ -55,6 +55,8 @@ export default function Typewriter({
           {cursorVisible ? '|' : '\u00A0'}
         </span>
       )}
+      {/* Reserves the final size so nothing below jumps while typing */}
+      <span className="invisible">{text.slice(i)}</span>
     </span>
   );
 }

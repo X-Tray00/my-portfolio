@@ -55,7 +55,7 @@ The scope clustered into four areas:
 
 ## Outcome
 
-One Medium, accepted. Contest rank #64.
+One Medium, accepted. Contest rank #66.
 
 The rank is worth reading honestly. This contest confirmed 32 unique
 vulnerabilities across all wardens, 6 of them High. I found one accounting bug

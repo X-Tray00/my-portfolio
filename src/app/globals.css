@@ -1,6 +1,10 @@
 /* TOP OF FILE: v4 syntax */
 @import 'tailwindcss';
 
+@theme inline {
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
 /* Mobile landscape only (phones rotated sideways, not desktop) */
 @custom-variant mobile-landscape (@media (orientation: landscape) and (max-height: 500px));
 
@@ -11,7 +15,20 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.prose-audit table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.prose-audit th, .prose-audit td {
+  text-align: left;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid rgba(148,163,184,0.15);
+}
+.prose-audit th { color: #e2e8f0; font-weight: 600; }
 
 /* ── Protocol coin ─────────────────────────────────────────────────────────── */
 @keyframes protocol-coin-spin {
@@ -26,6 +43,8 @@ html {
 .prose-audit p  { margin: 0.6rem 0; }
 .prose-audit ul, .prose-audit ol { padding-left: 1.4rem; margin: 0.6rem 0; }
 .prose-audit li { margin: 0.25rem 0; }
+.prose-audit ul { list-style: disc; }
+.prose-audit ol { list-style: decimal; }
 .prose-audit strong { color: #e2e8f0; font-weight: 600; }
 .prose-audit a  { color: #818cf8; text-decoration: underline; }
 .prose-audit a:hover { color: #a5b4fc; }
@@ -36,7 +55,7 @@ html {
   padding: 0.1em 0.4em;
   font-size: 0.82em;
   color: #a5b4fc;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: var(--font-jetbrains), monospace;
 }
 .prose-audit pre {
   background: #0d1117;
@@ -49,7 +68,7 @@ html {
 .prose-audit pre code {
   color: #a5b4fc;
   font-size: 0.82rem;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: var(--font-jetbrains), monospace;
   background: none;
   border: none;
   padding: 0;
@@ -61,12 +80,21 @@ html {
   box-sizing: border-box;
 }
 
+/* clip, not hidden: hidden turns body into its own scroller, which stops phones
+   from hiding the address bar and breaks position: sticky */
 html,
 body {
-  height: 100%;
-  width: 100%;
+  min-height: 100%;
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Everything is in rem, so large monitors get a larger page, not a thin column */
+@media (min-width: 1920px) {
+  html { font-size: 112.5%; }
+}
+@media (min-width: 2560px) {
+  html { font-size: 137.5%; }
 }
 
 body {
@@ -81,6 +109,14 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* A fixed layer instead of background-attachment, which iOS ignores */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background-image:
     radial-gradient(
       ellipse at 20% 10%,
@@ -97,5 +133,4 @@ body {
       rgba(16, 185, 129, 0.08),
       transparent 35%
     );
-  background-attachment: fixed;
 }
